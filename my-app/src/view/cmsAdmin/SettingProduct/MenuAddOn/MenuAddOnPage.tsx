@@ -19,12 +19,13 @@ import {
 import { getMasterAddOn } from "../../../../redux/features/addOnSlice";
 import type { Menu } from "../../../../types/menu";
 import type { AddOnGroup, AddOnOption } from "../../../../types/addOn";
+import { formatRupiah } from "../../../../utils/cartUtils";
 
 const ITEMS_PER_PAGE = 6;
 
-const formatMenuPrice = (price: number) => {
-    return `Rp ${price.toLocaleString("id-ID")}`;
-};
+// const formatMenuPrice = (price: number) => {
+//     return `Rp ${price.toLocaleString("id-ID")}`;
+// };
 
 const getMenuStats = (menu: Menu) => {
     const totalGroups = menu.add_on_groups?.length ?? 0;
@@ -136,7 +137,7 @@ const MenuAddOnPage = () => {
             alert("Menu dan Add On Group wajib dipilih.");
             return;
         }
-
+    
         try {
             setSubmitLoading(true);
 
@@ -321,7 +322,7 @@ const MenuAddOnPage = () => {
                                                 </div>
 
                                                 <p className="mt-3 text-lg font-bold text-heading">
-                                                    {formatMenuPrice(menu.price)}
+                                                    {formatRupiah(menu.price)}
                                                 </p>
                                             </div>
                                         </div>
@@ -357,7 +358,7 @@ const MenuAddOnPage = () => {
                                             <div className="space-y-3">
                                                 {displayedGroups.map((group: AddOnGroup) => (
                                                     <div
-                                                        key={group.id}
+                                                        key={`${menu.id}-${group.menu_add_on_group_id ?? group.id}`}
                                                         className="rounded-xl border border-default bg-neutral-primary-soft p-4"
                                                     >
                                                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
