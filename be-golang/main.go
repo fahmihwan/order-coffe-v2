@@ -25,6 +25,9 @@ import (
 func main() {
 
 	cfg, err := config.LoadConfig()
+	if err != nil {
+		panic(fmt.Sprintf("Failed to load config: %v", err))
+	}
 
 	mapper.Init(cfg.AssetHost)
 	// // // Create a new DI container

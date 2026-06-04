@@ -1,0 +1,47 @@
+services:
+    postgresql:
+        image: postgres:16
+        container_name: pos_postgres
+        ports:
+            - "54323:5432"
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: pos_coffe
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: fahmi123
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres -d pos_coffe"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    backend:
+        build:
+            context: ./be-golang
+            dockerfile: Docker/Dockerfile.staging
+        container_name: pos_backend
+        ports:
+          - "2006:80"
+        restart: unless-stopped        
+        env_file:
+          - ./be-golang/.env
+
+    frontend:
+        build: 
+            context: ./my-app
+            dockerfile: Docker/Dockerfile.staging
+            network: host
+            args:
+                VITE_API_BE_URL: "http://localhost:8080"
+        container_name: pos_frontend
+        ports:
+            - "1006:80"
+        restart: unless-stopped
+        depends_on:
+            - backend
+
+volumes:
+    postgres_data:
+    backend_uploads:

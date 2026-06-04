@@ -13,10 +13,10 @@ export const getMenu = async (): Promise<Category[]> => {
     }
 }
 
-export const getAddOnOptionsByMenuId = async (menuId: number): Promise<AddOnGroup[]> => {
+export const getAddOnOptionsByMenuId = async (_menuId: number): Promise<AddOnGroup[]> => {
     try {
         const response = await apiClient.get<AddOnGroup>('/json/listAddOn.json')
-        return response.data?.data;
+        return response.data?.data
     } catch (error) {
         throw error as AxiosError;
     }

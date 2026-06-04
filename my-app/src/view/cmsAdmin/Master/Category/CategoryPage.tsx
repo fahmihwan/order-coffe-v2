@@ -188,7 +188,7 @@ const CategoryPage = () => {
                                             scope="row"
                                             className="whitespace-nowrap px-6 py-4 text-heading"
                                         >
-                                            {((pagination?.currentPage ?? 1) - 1) * LIMIT + i + 1}
+                                            {((pagination?.current_page ?? 1) - 1) * LIMIT + i + 1}
                                         </th>
 
                                         <td className="px-6 py-4">{d.category_name}</td>

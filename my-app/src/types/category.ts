@@ -2,6 +2,7 @@ import type { MenuWithCategoryMenuId } from "./menu";
 import type { PaginationState } from "./type";
 
 export interface Category {
+    data: Category[] | PromiseLike<Category[]>;
     id: string;
     category_name: string;
     menus: MenuWithCategoryMenuId[]

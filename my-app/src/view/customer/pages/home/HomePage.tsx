@@ -25,7 +25,7 @@ export default function HomePage() {
     // const addOnOptions = useAppSelector((state) => state.menu.addOnOptions);
     const status = useAppSelector((state) => state.menu.status);
     const menuWithAddOn = useAppSelector((state) => state.menu.menu);
-    const error = useAppSelector((state) => state.menu.error);
+    // const error = useAppSelector((state) => state.menu.error);
 
 
     const [isAddOnDrawerOpen, setIsAddOnDrawerOpen] = useState(false);
@@ -50,7 +50,7 @@ export default function HomePage() {
     };
 
     const openRepeatMenuDrawer = (menuId: number) => {
-        const foundItem = Object.values(cartItems).find((item) => item.menu.id === menuId) ?? null;
+        const foundItem = Object.values(cartItems).find((item: any) => item.menu.id === menuId) ?? null;
         setRepeatMenuItem(foundItem);
     };
 

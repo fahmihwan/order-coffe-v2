@@ -6,7 +6,7 @@ import type { Menu } from "../types/menu";
 export function buildCartKey(menuId: string, addons: AddOnOption[]) {
     const addonKey = [...addons]
         .map((addon) => addon.id)
-        .sort((a, b) => a - b)
+        .sort((a:any, b:any) => a - b)
         .join("-");
 
     return addonKey ? `${menuId}-${addonKey}` : `${menuId}`;

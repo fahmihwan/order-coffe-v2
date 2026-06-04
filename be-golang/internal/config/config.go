@@ -11,7 +11,7 @@ import (
 type Config struct {
 	Port        int    `mapstructure:"PORT"`
 	DatabaseURL string `mapstructure:"DATABASE_URL"`
-	AssetHost string `mapstructure:ASSET_HOST`
+	AssetHost string `mapstructure:"ASSET_HOST"`
 	// Storage              StorageConfig
 	JWT struct {
 		Secret    string `mapstructure:"JWT_SECRET"`

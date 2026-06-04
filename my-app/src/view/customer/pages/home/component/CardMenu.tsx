@@ -9,7 +9,7 @@ interface CardMenuProps {
     menu: Menu,
     menuQty: number,
     onPreviewMenu: React.MouseEventHandler<HTMLButtonElement>,
-    viewRepeatMenuDrawer: (menuId: number) => void,
+    viewRepeatMenuDrawer: (menuId: any) => void,
 }
 
 const CardMenu = ({

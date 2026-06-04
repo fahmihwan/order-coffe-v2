@@ -1,11 +1,11 @@
 import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from "axios";
 import Cookies from "js-cookie";
 
-type AuthStorage = {
-    token?: string;
-    // kalau kamu simpan field lain di localStorage auth, tambahin di sini
-    [key: string]: unknown;
-};
+// type AuthStorage = {
+//     token?: string;
+//     // kalau kamu simpan field lain di localStorage auth, tambahin di sini
+//     [key: string]: unknown;
+// };
 
 // const baseURL = `${import.meta.env.VITE_API_BE_URL}/api`;
 const baseURL = `${import.meta.env.VITE_API_BE_URL}`;

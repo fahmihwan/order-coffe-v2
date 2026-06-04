@@ -2,6 +2,7 @@ export type AddOnType = "radio" | "checkbox";
 
 
 export interface AddOnGroup {
+    data: AddOnGroup[] | PromiseLike<AddOnGroup[]>;
     id: string;
     title: string;
     description: string;
