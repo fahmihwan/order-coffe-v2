@@ -27,6 +27,9 @@ services:
         restart: unless-stopped        
         env_file:
           - ./be-golang/.env
+        depends_on:
+            postgresql:
+                condition: service_healthy
 
     frontend:
         build: 
@@ -44,4 +47,3 @@ services:
 
 volumes:
     postgres_data:
-    backend_uploads:
